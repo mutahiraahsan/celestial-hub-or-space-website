@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestial Hub - Explore the Universe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    .font-space {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .glass {
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.25);
+    }
+
+    .glow-purple {
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
+    }
+
+    .glow-blue {
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToSection('hero')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <i data-lucide="orbit" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="font-space font-bold text-xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
+            CELESTIAL<span class="text-indigo-400">HUB</span>
+          </span>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+          <button onclick="scrollToSection('hero')" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </button>
+          <button onclick="scrollToSection('simulator')" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="circle-dot" class="w-4 h-4"></i> Solar System
+          </button>
+          <button onclick="scrollToSection('calculator')" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4"></i> Astro Calc
+          </button>
+          <button onclick="scrollToSection('gallery')" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="image" class="w-4 h-4"></i> Deep Space
+          </button>
+          <button onclick="scrollToSection('quiz')" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="brain" class="w-4 h-4"></i> Space Quiz
+          </button>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="hidden md:flex items-center">
+          <button onclick="scrollToSection('simulator')" class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-medium text-sm hover:opacity-90 transition shadow-md shadow-indigo-500/20">
+            Explore Universe
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden glass border-b border-slate-800 px-4 pt-2 pb-4 space-y-3">
+      <button onclick="scrollToSection('hero'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-slate-800 transition">Home</button>
+      <button onclick="scrollToSection('simulator'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-slate-800 transition">Solar System Simulator</button>
+      <button onclick="scrollToSection('calculator'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-slate-800 transition">Astro Calculator</button>
+      <button onclick="scrollToSection('gallery'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-slate-800 transition">Deep Space Gallery</button>
+      <button onclick="scrollToSection('quiz'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-slate-800 transition">Space Quiz</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center px-4 overflow-hidden pt-12 pb-20">
+      <!-- Background Decorative Lights -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="absolute top-1/3 left-1/4 w-72 h-72 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-indigo-500/30 text-indigo-300 text-xs sm:text-sm font-medium animate-pulse">
+          <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+          Interactive Cosmos Explorer
+        </div>
+
+        <h1 class="font-space text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
+          Journey Beyond The <br class="hidden sm:inline" />
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+            Infinite Horizon
+          </span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+          Simulate orbital dynamics, compute your physical properties across alien worlds, test your cosmic knowledge, and behold high-resolution deep space discoveries.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <button onclick="scrollToSection('simulator')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+            <i data-lucide="play-circle" class="w-5 h-5"></i> Launch Simulation
+          </button>
+          <button onclick="scrollToSection('calculator')" class="w-full sm:w-auto px-8 py-4 rounded-xl glass hover:bg-slate-800/80 text-white font-semibold transition border border-slate-700 flex items-center justify-center gap-2">
+            <i data-lucide="scale" class="w-5 h-5 text-indigo-400"></i> Try Planetary Scale
+          </button>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="pt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <div class="glass p-4 rounded-2xl">
+            <div class="font-space text-2xl sm:text-3xl font-bold text-indigo-400">8</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Major Planets</div>
+          </div>
+          <div class="glass p-4 rounded-2xl">
+            <div class="font-space text-2xl sm:text-3xl font-bold text-purple-400">290+</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Known Moons</div>
+          </div>
+          <div class="glass p-4 rounded-2xl">
+            <div class="font-space text-2xl sm:text-3xl font-bold text-pink-400">13.8B</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Years Universe Age</div>
+          </div>
+          <div class="glass p-4 rounded-2xl">
+            <div class="font-space text-2xl sm:text-3xl font-bold text-emerald-400">28,000</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">ISS Speed (km/h)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solar System Interactive Simulator -->
+    <section id="simulator" class="py-20 px-4 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+        <div>
+          <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase">Interactive Engine</span>
+          <h2 class="font-space text-3xl sm:text-4xl font-bold text-white mt-1">Solar System Orbital Simulator</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md mt-2 md:mt-0">
+          Real-time dynamic HTML canvas simulation with orbit speeds, planet scaling, and interactive controls.
+        </p>
+      </div>
+
+      <div class="glass rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+        <!-- Control Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <button id="sim-play-btn" class="p-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-white transition flex items-center gap-2 text-sm font-medium">
+              <i data-lucide="pause" class="w-4 h-4"></i> <span id="sim-play-text">Pause</span>
+            </button>
+            <button id="sim-reset-btn" class="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition flex items-center gap-2 text-sm font-medium">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4 flex-1 max-w-xs">
+            <label class="text-xs text-slate-400 font-medium whitespace-nowrap">Speed Mult:</label>
+            <input type="range" id="sim-speed-slider" min="0.1" max="3" step="0.1" value="1" class="w-full accent-indigo-500 cursor-pointer">
+            <span id="sim-speed-val" class="text-xs font-mono text-indigo-400 font-bold min-w-[2.5rem]">1.0x</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i> Hover or tap a planet to inspect parameters
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full aspect-[16/9] max-h-[600px] min-h-[350px] rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center border border-slate-800/80">
+          <canvas id="orbitCanvas" class="w-full h-full cursor-crosshair block"></canvas>
+
+          <!-- Selected Planet Info Floating Card -->
+          <div id="planet-info-card" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs glass p-4 rounded-xl border border-indigo-500/30 hidden shadow-xl animate-fade-in">
+            <div class="flex items-center justify-between">
+              <h3 id="info-planet-name" class="font-space text-lg font-bold text-white">Earth</h3>
+              <span id="info-planet-type" class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Terrestrial</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+              <div>
+                <span class="text-slate-400 block">Distance from Sun</span>
+                <span id="info-planet-dist" class="font-mono text-slate-200">1.00 AU</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Orbital Period</span>
+                <span id="info-planet-period" class="font-mono text-slate-200">365 Days</span>
+              </div>
+              <div class="col-span-2">
+                <span class="text-slate-400 block">Key Feature</span>
+                <span id="info-planet-desc" class="text-slate-300">Supports organic life, liquid water oceans.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Astro Calculator Section -->
+    <section id="calculator" class="py-20 px-4 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-purple-400 text-sm font-semibold tracking-widest uppercase">Gravitational Physics</span>
+        <h2 class="font-space text-3xl sm:text-4xl font-bold text-white mt-1">Interplanetary Weight & Age Calculator</h2>
+        <p class="text-slate-400 text-sm mt-2">
+          Discover how physical parameters adapt under distinct gravitational fields and orbital durations across the Solar System.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Input Form -->
+        <div class="glass p-6 rounded-2xl flex flex-col justify-between border border-slate-800">
+          <div class="space-y-6">
+            <h3 class="font-space text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="user" class="text-indigo-400 w-5 h-5"></i> Enter Parameters
+            </h3>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Earth Weight (kg)</label>
+              <div class="relative">
+                <input type="number" id="user-weight" value="70" min="1" max="500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 font-mono text-lg transition">
+                <span class="absolute right-4 top-3.5 text-slate-500 text-sm font-medium">KG</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Earth Age (years)</label>
+              <div class="relative">
+                <input type="number" id="user-age" value="25" min="1" max="120" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 font-mono text-lg transition">
+                <span class="absolute right-4 top-3.5 text-slate-500 text-sm font-medium">YRS</span>
+              </div>
+            </div>
+
+            <button id="calc-trigger-btn" class="w-full py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-purple-600/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Calculate Cosmic Profile
+            </button>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-xs text-slate-300 leading-relaxed">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-400 inline mr-1"></i>
+            Weight changes due to planetary surface gravity (<span class="font-mono text-indigo-300">g = GM/r²</span>), while age changes due to orbital radius around the Sun.
+          </div>
+        </div>
+
+        <!-- Calculated Planetary Results Grid -->
+        <div id="calc-results" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- JS will populate cards here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Space Photo Gallery -->
+    <section id="gallery" class="py-20 px-4 max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+        <div>
+          <span class="text-pink-400 text-sm font-semibold tracking-widest uppercase">Cosmic Imagery</span>
+          <h2 class="font-space text-3xl sm:text-4xl font-bold text-white mt-1">Deep Space Showcase</h2>
+        </div>
+        <div class="flex gap-2 mt-4 sm:mt-0 flex-wrap" id="gallery-filters">
+          <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium transition">All</button>
+          <button data-filter="nebula" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-medium transition">Nebulae</button>
+          <button data-filter="galaxy" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-medium transition">Galaxies</button>
+          <button data-filter="planet" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-medium transition">Planets</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Space Trivia Quiz Section -->
+    <section id="quiz" class="py-20 px-4 max-w-4xl mx-auto">
+      <div class="glass rounded-3xl p-6 sm:p-10 border border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-emerald-400 text-sm font-semibold tracking-widest uppercase">Interactive Challenge</span>
+            <h2 class="font-space text-2xl sm:text-3xl font-bold text-white">Astronomy Quiz</h2>
+          </div>
+          <div class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-mono">
+            Score: <span id="quiz-score" class="text-emerald-400 font-bold text-sm">0</span>
+          </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-6">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Question <span id="quiz-current-num">1</span> of <span id="quiz-total-num">5</span></span>
+            <span id="quiz-category" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">General Astronomy</span>
+          </div>
+
+          <h3 id="quiz-question" class="text-lg sm:text-xl font-semibold text-white leading-relaxed">
+            Loading question...
+          </h3>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3 pt-2">
+            <!-- Buttons injected here -->
+          </div>
+
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+
+          <div class="flex justify-end pt-4">
+            <button id="quiz-next-btn" class="hidden px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition flex items-center gap-2">
+              Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Final Screen -->
+        <div id="quiz-result-screen" class="hidden text-center py-8 space-y-6">
+          <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-xl">
+            <i data-lucide="trophy" class="w-8 h-8 text-white"></i>
+          </div>
+          <h3 class="font-space text-2xl font-bold text-white">Mission Complete!</h3>
+          <p class="text-slate-300 text-sm max-w-md mx-auto">
+            You scored <span id="quiz-final-score" class="text-indigo-400 font-bold font-mono text-lg">0</span> out of <span id="quiz-final-total" class="font-mono text-lg">5</span> correct answers.
+          </p>
+          <button onclick="restartQuiz()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition inline-flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Try Again
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-12 px-4 mt-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+          <i data-lucide="orbit" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-space font-bold text-lg text-white">CELESTIAL HUB</span>
+      </div>
+
+      <p class="text-slate-500 text-xs text-center md:text-right">
+        Built with HTML5, CSS3 (Tailwind CSS), & Modern JavaScript. Designed for Space Explorers.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery Images -->
+  <div id="image-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full glass rounded-2xl overflow-hidden border border-slate-700 relative flex flex-col">
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-900/80 text-slate-300 hover:text-white transition">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div class="max-h-[60vh] bg-black flex items-center justify-center">
+        <img id="modal-img" src="" alt="" class="max-h-[60vh] w-auto object-contain">
+      </div>
+      <div class="p-6 bg-slate-900 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-title" class="font-space text-xl font-bold text-white"></h3>
+          <span id="modal-tag" class="text-xs px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 font-mono"></span>
+        </div>
+        <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // --- Initialize Lucide Icons ---
+    lucide.createIcons();
+
+    // --- Smooth Scroll Navigation ---
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', toggleMobileMenu);
+
+    // ==========================================
+    // 1. SOLAR SYSTEM CANVAS SIMULATOR ENGINE
+    // ==========================================
+    const canvas = document.getElementById('orbitCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let simRunning = true;
+    let simSpeed = 1.0;
+    let animFrameId = null;
+
+    const planets = [
+      { name: "Mercury", type: "Terrestrial", radius: 5, dist: 50, speed: 0.04, color: "#a3a3a3", period: "88 Days", desc: "Closest planet to the Sun, extreme surface temp variance." },
+      { name: "Venus", type: "Terrestrial", radius: 8, dist: 80, speed: 0.025, color: "#eab308", period: "225 Days", desc: "Thick greenhouse atmosphere makes it the hottest planet." },
+      { name: "Earth", type: "Terrestrial", radius: 9, dist: 120, speed: 0.018, color: "#3b82f6", period: "365 Days", desc: "Our home planet with abundant liquid water and life." },
+      { name: "Mars", type: "Terrestrial", radius: 7, dist: 160, speed: 0.012, color: "#ef4444", period: "687 Days", desc: "The Red Planet, rich in iron oxide dust with giant volcanoes." },
+      { name: "Jupiter", type: "Gas Giant", radius: 18, dist: 220, speed: 0.007, color: "#f97316", period: "12 Years", desc: "Largest planet in solar system with iconic Great Red Spot." },
+      { name: "Saturn", type: "Gas Giant", radius: 15, dist: 280, speed: 0.005, color: "#fde047", period: "29 Years", desc: "Famous for its stunning ring system made of ice and rock." },
+      { name: "Uranus", type: "Ice Giant", radius: 12, dist: 330, speed: 0.003, color: "#06b6d4", period: "84 Years", desc: "Rotates on its side with extreme axial tilt." },
+      { name: "Neptune", type: "Ice Giant", radius: 12, dist: 380, speed: 0.002, color: "#6366f1", period: "165 Years", desc: "Supersonic winds and deep cobalt blue methane atmosphere." }
+    ];
+
+    let state = planets.map(p => ({ ...p, angle: Math.random() * Math.PI * 2 }));
+    let hoveredPlanet = null;
+
+    function resizeCanvas() {
+      const container = canvas.parentElement;
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawSimulation() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const scaleFactor = Math.min(canvas.width, canvas.height) / 850;
+
+      // Draw Sun
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 22 * scaleFactor, 0, Math.PI * 2);
+      ctx.fillStyle = "#f59e0b";
+      ctx.shadowBlur = 30;
+      ctx.shadowColor = "#f59e0b";
+      ctx.fill();
+      ctx.shadowBlur = 0; // reset
+
+      // Draw Sun Core Glow
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 12 * scaleFactor, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff7ed";
+      ctx.fill();
+
+      // Update & Draw Planets
+      state.forEach((p) => {
+        const scaledDist = p.dist * scaleFactor;
+        const scaledRadius = Math.max(3, p.radius * scaleFactor);
+
+        // Draw Orbit Ring
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, scaledDist, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Calculate Position
+        if (simRunning) {
+          p.angle += p.speed * simSpeed;
+        }
+        const px = centerX + Math.cos(p.angle) * scaledDist;
+        const py = centerY + Math.sin(p.angle) * scaledDist;
+
+        p.currentX = px;
+        p.currentY = py;
+
+        // Saturn Ring Effect
+        if (p.name === "Saturn") {
+          ctx.beginPath();
+          ctx.ellipse(px, py, scaledRadius * 2, scaledRadius * 0.7, Math.PI / 4, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.5)";
+          ctx.lineWidth = 2 * scaleFactor;
+          ctx.stroke();
+        }
+
+        // Draw Planet Body
+        ctx.beginPath();
+        ctx.arc(px, py, scaledRadius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        if (hoveredPlanet === p) {
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = p.color;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Label on Hover
+        if (hoveredPlanet === p) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "12px 'Space Grotesk', sans-serif";
+          ctx.fillText(p.name, px + scaledRadius + 6, py + 4);
+        }
+      });
+
+      animFrameId = requestAnimationFrame(drawSimulation);
+    }
+
+    // Canvas Interactions
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      let found = null;
+      state.forEach((p) => {
+        const dx = mouseX - p.currentX;
+        const dy = mouseY - p.currentY;
+        if (Math.sqrt(dx * dx + dy * dy) < 15) {
+          found = p;
+        }
+      });
+
+      hoveredPlanet = found;
+      if (found) {
+        showPlanetInfo(found);
+      }
+    });
+
+    function showPlanetInfo(p) {
+      const card = document.getElementById('planet-info-card');
+      document.getElementById('info-planet-name').textContent = p.name;
+      document.getElementById('info-planet-type').textContent = p.type;
+      document.getElementById('info-planet-dist').textContent = (p.dist / 120).toFixed(2) + " AU";
+      document.getElementById('info-planet-period').textContent = p.period;
+      document.getElementById('info-planet-desc').textContent = p.desc;
+      card.classList.remove('hidden');
+    }
+
+    // Controls
+    document.getElementById('sim-play-btn').addEventListener('click', () => {
+      simRunning = !simRunning;
+      document.getElementById('sim-play-text').textContent = simRunning ? "Pause" : "Play";
+      const icon = document.querySelector('#sim-play-btn i');
+      if (icon) {
+        icon.setAttribute('data-lucide', simRunning ? 'pause' : 'play');
+        lucide.createIcons();
+      }
+    });
+
+    document.getElementById('sim-reset-btn').addEventListener('click', () => {
+      state.forEach(p => p.angle = Math.random() * Math.PI * 2);
+    });
+
+    document.getElementById('sim-speed-slider').addEventListener('input', (e) => {
+      simSpeed = parseFloat(e.target.value);
+      document.getElementById('sim-speed-val').textContent = simSpeed.toFixed(1) + "x";
+    });
+
+    drawSimulation();
+
+    // ==========================================
+    // 2. ASTRO CALCULATOR LOGIC
+    // ==========================================
+    const gravityFactors = [
+      { name: "Mercury", factor: 0.38, yearRatio: 0.24, icon: "circle" },
+      { name: "Venus", factor: 0.91, yearRatio: 0.62, icon: "sparkles" },
+      { name: "The Moon", factor: 0.166, yearRatio: 0.07, icon: "moon" },
+      { name: "Mars", factor: 0.38, yearRatio: 1.88, icon: "flame" },
+      { name: "Jupiter", factor: 2.34, yearRatio: 11.86, icon: "globe" },
+      { name: "Saturn", factor: 1.06, yearRatio: 29.46, icon: "disc" },
+      { name: "Uranus", factor: 0.92, yearRatio: 84.01, icon: "compass" },
+      { name: "Neptune", factor: 1.19, yearRatio: 164.8, icon: "droplet" }
+    ];
+
+    function updateCosmicProfile() {
+      const weight = parseFloat(document.getElementById('user-weight').value) || 0;
+      const age = parseFloat(document.getElementById('user-age').value) || 0;
+      const resultsContainer = document.getElementById('calc-results');
+
+      resultsContainer.innerHTML = '';
+
+      gravityFactors.forEach((p) => {
+        const calcWeight = (weight * p.factor).toFixed(1);
+        const calcAge = (age / p.yearRatio).toFixed(1);
+
+        const card = document.createElement('div');
+        card.className = "glass-card p-5 rounded-2xl flex flex-col justify-between";
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-space font-bold text-lg text-white">${p.name}</span>
+            <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+              <i data-lucide="${p.icon}" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Weight</span>
+              <span class="font-mono text-xl font-bold text-indigo-300">${calcWeight} <span class="text-xs font-normal">kg</span></span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Orbital Age</span>
+              <span class="font-mono text-xl font-bold text-purple-300">${calcAge} <span class="text-xs font-normal">yrs</span></span>
+            </div>
+          </div>
+        `;
+        resultsContainer.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    document.getElementById('calc-trigger-btn').addEventListener('click', updateCosmicProfile);
+    updateCosmicProfile(); // Initial calculate
+
+    // ==========================================
+    // 3. GALLERY DATA & FILTERS
+    // ==========================================
+    const galleryItems = [
+      {
+        id: 1,
+        title: "Carina Nebula Pillars",
+        category: "nebula",
+        image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
+        desc: "A chaotic star-birth region containing massive glowing clouds of gas and stellar dust."
+      },
+      {
+        id: 2,
+        title: "Andromeda Spiral Galaxy",
+        category: "galaxy",
+        image: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80",
+        desc: "Our closest major galactic neighbor, located approximately 2.5 million light-years from Earth."
+      },
+      {
+        id: 3,
+        title: "Jupiter's Atmospheric Swirls",
+        category: "planet",
+        image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80",
+        desc: "Turbulent high-altitude storms and jet streams in the atmosphere of the solar system's giant."
+      },
+      {
+        id: 4,
+        title: "Orion Molecular Cloud",
+        category: "nebula",
+        image: "https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=800&q=80",
+        desc: "One of the nearest intense star-forming regions to our solar system."
+      },
+      {
+        id: 5,
+        title: "Deep Field Field of Stars",
+        category: "galaxy",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+        desc: "Thousands of distant galaxies glowing across billions of light-years of cosmic time."
+      },
+      {
+        id: 6,
+        title: "Martian Canyon Landscapes",
+        category: "planet",
+        image: "https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?auto=format&fit=crop&w=800&q=80",
+        desc: "Vast rusty chasms and dunes captured on the cold desert surface of Mars."
+      }
+    ];
+
+    function renderGallery(filter = 'all') {
+      const container = document.getElementById('gallery-grid');
+      container.innerHTML = '';
+
+      const filtered = filter === 'all' 
+        ? galleryItems 
+        : galleryItems.filter(item => item.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "glass-card rounded-2xl overflow-hidden cursor-pointer group";
+        card.onclick = () => openModal(item);
+        card.innerHTML = `
+          <div class="relative aspect-video overflow-hidden bg-slate-900">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3 right-3 text-[10px] uppercase font-mono px-2.5 py-1 rounded-full glass border border-white/10 text-indigo-300">
+              ${item.category}
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-space font-bold text-lg text-white group-hover:text-indigo-400 transition">${item.title}</h3>
+            <p class="text-slate-400 text-xs mt-1 line-clamp-2 leading-relaxed">${item.desc}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Gallery Filters Event
+    document.querySelectorAll('#gallery-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('#gallery-filters .filter-btn').forEach(b => {
+          b.className = "filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-medium transition";
+        });
+        e.target.className = "filter-btn active px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium transition";
+        renderGallery(e.target.dataset.filter);
+      });
+    });
+
+    renderGallery();
+
+    // Modal logic
+    function openModal(item) {
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-tag').textContent = item.category;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('image-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. SPACE TRIVIA QUIZ
+    // ==========================================
+    const quizData = [
+      {
+        question: "Which celestial body is currently defined as the hottest planet in our solar system?",
+        options: ["Mercury", "Venus", "Mars", "Jupiter"],
+        correct: 1,
+        explanation: "Venus has a runaway greenhouse gas atmosphere that traps heat, reaching ~465°C."
+      },
+      {
+        question: "What is the boundary around a black hole beyond which nothing can escape?",
+        options: ["Accretion Disk", "Photon Sphere", "Event Horizon", "Singularity"],
+        correct: 2,
+        explanation: "The Event Horizon is the point of no return where escape velocity equals light speed."
+      },
+      {
+        question: "Approximately how long does light take to travel from the Sun to Earth?",
+        options: ["8 Seconds", "8 Minutes", "8 Hours", "1 Day"],
+        correct: 1,
+        explanation: "Light travels at ~300,000 km/s and takes roughly 8 minutes and 20 seconds to reach Earth."
+      },
+      {
+        question: "Which moon in the Solar System is known to have liquid methane lakes on its surface?",
+        options: ["Europa", "Titan", "Ganymede", "Enceladus"],
+        correct: 1,
+        explanation: "Saturn's largest moon, Titan, features dense hydrocarbon clouds and liquid methane lakes."
+      },
+      {
+        question: "What type of star is our Sun classified as?",
+        options: ["Red Giant", "White Dwarf", "Yellow Dwarf (G-type)", "Neutron Star"],
+        correct: 2,
+        explanation: "Our Sun is a G-type main-sequence star (G2V), commonly called a yellow dwarf."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let selectedOption = null;
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      document.getElementById('quiz-current-num').textContent = currentQ + 1;
+      document.getElementById('quiz-total-num').textContent = quizData.length;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.className = 'hidden p-4 rounded-xl text-sm leading-relaxed';
+
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+      selectedOption = null;
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 text-slate-200 text-sm font-medium transition flex items-center justify-between";
+        btn.innerHTML = `
+          <span>${opt}</span>
+          <span class="w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center text-xs font-mono text-slate-500">${String.fromCharCode(65 + idx)}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx, btn);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(index, btnElement) {
+      if (selectedOption !== null) return; // Prevent multiple selects
+      selectedOption = index;
+
+      const q = quizData[currentQ];
+      const allButtons = document.querySelectorAll('#quiz-options button');
+      const feedback = document.getElementById('quiz-feedback');
+
+      if (index === q.correct) {
+        score++;
+        document.getElementById('quiz-score').textContent = score;
+        btnElement.className = "w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-500 text-emerald-200 text-sm font-medium flex items-center justify-between";
+        feedback.className = "p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 text-emerald-300 text-sm leading-relaxed";
+        feedback.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+      } else {
+        btnElement.className = "w-full text-left p-4 rounded-xl bg-rose-950/60 border border-rose-500 text-rose-200 text-sm font-medium flex items-center justify-between";
+        allButtons[q.correct].className = "w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-500 text-emerald-200 text-sm font-medium flex items-center justify-between";
+        feedback.className = "p-4 rounded-xl bg-rose-950/40 border border-rose-800 text-rose-300 text-sm leading-relaxed";
+        feedback.innerHTML = `<strong>Incorrect.</strong> ${q.explanation}`;
+      }
+
+      feedback.classList.remove('hidden');
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        showQuizResults();
+      }
+    });
+
+    function showQuizResults() {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.remove('hidden');
+      document.getElementById('quiz-final-score').textContent = score;
+      document.getElementById('quiz-final-total').textContent = quizData.length;
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
